@@ -1,0 +1,1253 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{font-family:Inter,Arial,sans-serif;font-synthesis:none;text-rendering:optimizeLegibility;font-size:14px}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.admin-shell{min-height:100vh}
+.admin-sidebar{positioght:68px;display:flex;align-items:center;gap:11px;padding:0 9px 20px;font-size:21px;font-weight:800}
+.sidebar-brand>span:last-of-type{line-height:1.1}
+.sidebar-brand small{display:block;margin-top:5px;font-size:9px;letter-spacing:2px}
+.brand-icon{width:40px;height:40px;display:grid;place-items:center;background:linear-gradient(135deg,#19d5d2,#1688c9);border-radius:11px}
+.nav-caption{padding:18px 11px 10px;font-size:9px;font-weight:700;letter-spacing:2px}
+.admin-nav{display:grid;gap:5px}
+.admin-nav button{width:100%;min-height:43px;display:flex;align-items:center;gap:11px;padding:0 12px;background:transparent;border:1px solid transparent;border-radius:10px;text-align:left;font-size:13px;font-weight:600}
+.admin-nav button:hover,.admin-nav button.selected{border-color:transparent}
+.admin-nav button i{margin-left:auto;font-size:11px;font-style:normal}
+.sidebar-bottom{margin-top:auto}
+.sidebar-tip{padding:15px;background:linear-gradient(135deg,#08b9d4,#3658df);border-radius:15px;font-size:13px}
+.sidebar-tip p{margin:7px 0 0;font-size:11px;line-height:1.5}
+.logout-button{width:100%;display:flex;gap:10px;align-items:center;margin-top:12px;padding:11px;border:1px solid transparent;border-radius:10px;font-size:13px}
+.mobile-close,.mobile-menu,.mobile-scrim{display:none}
+.admin-main{min-height:100vh}
+.admin-topbar{position:sticky;top:0;z-index:20;height:68px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 25px;border-bottom:1px solid transparent;backdrop-filter:blur(14px)}
+.breadcrumbs{font-size:12px}
+.breadcrumbs span{padding:0 8px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.live-indicator{display:flex;align-items:center;gap:7px;font-size:11px}
+.live-indicator i,.health-dot{width:7px;height:7px;display:inline-block;border-radius:50%;box-shadow:0 0 10px #36d6a2}
+.notification-button,.icon-button{width:37px;height:37px;display:grid;place-items:center;border:1px solid transparent;border-radius:10px}
+.admin-user{display:flex;align-items:center;gap:9px}
+.admin-user>span:nth-child(2){display:grid;gap:3px}
+.admin-user b{font-size:11px}
+.admin-user small{font-size:10px}
+.user-avatar{width:36px;height:36px;display:grid;place-items:center;background:linear-gradient(135deg,#27d6d1,#2689c8);border-radius:50%;font-weight:800}
+.page-content{max-width:1550px;margin:auto;padding:27px 25px}
+.page-title-row{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:3px}
+.page-title-row h1{margin:9px 0 6px;font-size:clamp(23px,2.5vw,31px);letter-spacing:-.6px}
+.page-title-row p,.panel-heading p,.records-toolbar p{margin:0;font-size:12px;line-height:1.5}
+.secondary-button,.primary-button{min-height:37px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 13px;border-radius:9px;font-size:12px;font-weight:600}
+.secondary-button{border:1px solid transparent}
+.primary-button{background:linear-gradient(110deg,#20d0d0,#13a9d4);border:0}
+button:disabled{opacity:.55;cursor:not-allowed}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.stat-card{position:relative;min-height:145px;overflow:hidden;padding:18px;border:1px solid transparent;border-radius:17px}
+.stat-card:before{position:absolute;top:0;left:0;right:0;height:3px;content:"";background:var(--card-accent,#20c7c9)}
+.stat-card:nth-child(1){--card-accent:#24d0a5}
+.stat-card:nth-child(2){--card-accent:#ffae21}
+.stat-card:nth-child(3){--card-accent:#ed438b}
+.stat-card:nth-child(4){--card-accent:#12c7e2}
+.stat-card:nth-child(5){--card-accent:#8b7cff}
+.stat-card:nth-child(6){--card-accent:#24d0a5}
+.stat-icon{width:40px;height:40px;display:grid;place-items:center;margin-bottom:12px;border-radius:12px}
+.stat-card p{margin:0 0 7px;font-size:12px}
+.stat-card strong{display:block;font-size:clamp(22px,2.3vw,29px)}
+.stat-card small{display:block;margin-top:6px;font-size:10px}
+.overview-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.panel{min-width:0;margin-bottom:18px;padding:19px;border:1px solid transparent;border-radius:17px}
+.panel-heading,.records-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:17px}
+.panel-heading h2,.records-toolbar h2{margin:0 0 5px;font-size:16px}
+.text-action{background:transparent;border:0;font-size:12px;font-weight:700}
+.snapshot-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid transparent;font-size:12px}
+.snapshot-foot{display:flex;align-items:center;gap:8px;margin-top:17px;font-size:10px;line-height:1.5}
+.table-scroll{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{padding:11px 9px;font-size:9px;letter-spacing:1px;text-align:left}
+td{padding:13px 9px;border-top:1px solid transparent;font-size:11px}
+.empty-cell{padding:28px;text-align:center}
+.item-main{display:flex;align-items:center;gap:9px}
+.item-main b{display:block;font-size:11px}
+.item-main small{display:block;margin-top:4px;font-size:9px}
+.item-avatar{width:32px;height:32px;display:grid;flex:0 0 auto;place-items:center;border-radius:9px}
+.row-actions{display:flex;align-items:center;gap:9px}
+.icon-danger{display:grid;place-items:center;padding:6px;border:1px solid transparent;border-radius:7px}
+.status-badge,.role-tag{display:inline-block;padding:5px 8px;border-radius:30px;font-size:9px}
+.records-toolbar{flex-wrap:wrap}
+.records-actions{display:flex;flex-wrap:wrap;gap:10px}
+.search-field{min-height:37px;display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid transparent;border-radius:9px}
+.search-field input{width:170px;background:transparent;border:0;outline:0;font-size:11px}
+.table-bottom,.admin-footer{display:flex;justify-content:space-between;gap:10px;padding-top:15px;font-size:10px}
+.admin-footer{border-top:1px solid transparent}
+.notice{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;padding:11px 14px;border-radius:11px;font-size:12px}
+.error-notice{border:1px solid transparent}
+.success-notice{border:1px solid transparent}
+.notice button{background:transparent;border:0}
+.modal-backdrop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:#020617c9}
+.record-modal{width:min(100%,510px);max-height:90vh;overflow:auto;padding:22px;background:#111a2e;border:1px solid transparent;border-radius:17px}
+.modal-head,.modal-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-head h3{margin:7px 0 17px;font-size:20px}
+.modal-fields{display:grid;gap:13px}
+.modal-fields label{display:grid;gap:7px;font-size:11px}
+.modal-fields input,.modal-fields textarea,.modal-fields select{width:100%;min-height:39px;padding:9px 11px;background:#080f22;border:1px solid transparent;border-radius:8px;outline-color:#1bbbc9;font-size:12px}
+.form-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-actions{justify-content:flex-end;margin-top:19px}
+.settings-fields{max-width:520px}
+.setting-check{display:flex!important;align-items:center;grid-template-columns:18px 1fr}
+.setting-check input{width:16px;height:16px;min-height:0}
+.settings-fields>.primary-button{justify-self:start}
+.rotate{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* @media(max-width:1100px){.admin-sidebar{width:220px}.admin-main{margin-left:220px}.overview-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}} */
+/* @media(max-width:760px){.admin-sidebar{width:min(84vw,300px);transform:translateX(-105%)}.admin-sidebar.mobile-open{transform:translateX(0)}.mobile-close{display:grid;place-items:center;margin-left:auto;background:transparent;border:0}.mobile-scrim{position:fixed;inset:0;z-index:30;display:block;background:#0009;border:0}.admin-main{margin-left:0}.admin-topbar{height:60px;padding:0 12px}.mobile-menu{width:36px;height:36px;display:grid;place-items:center;border:1px solid transparent;border-radius:9px}.breadcrumbs{margin-right:auto;font-size:11px}.topbar-right{gap:7px}.live-indicator,.admin-user>span:nth-child(2),.admin-user>svg{display:none}.page-content{padding:19px 12px}.page-title-row{align-items:flex-start;gap:8px}.page-title-row h1{font-size:23px}.page-title-row p{font-size:11px}.refresh-control{width:37px;min-width:37px;padding:0;overflow:hidden;font-size:0}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat-card{min-height:130px;padding:14px;border-radius:13px}.stat-icon{width:34px;height:34px;margin-bottom:9px}.stat-card p{font-size:10px}.stat-card strong{font-size:21px}.stat-card small{font-size:9px}.panel{padding:15px 12px;border-radius:14px}.panel-heading h2{font-size:14px}.panel-heading p,.records-toolbar p{font-size:10px}.records-toolbar{align-items:flex-start}.records-actions{width:100%}.search-field{flex:1}.search-field input{width:100%;min-width:0}.records-actions .primary-button{flex:1}.admin-footer{flex-direction:column}.table-bottom{font-size:9px}.form-two{grid-template-columns:1fr 1fr}} */
+@media(max-width:390px){.eyebrow{letter-spacing:2px}.page-title-row{gap:6px}.form-two{grid-template-columns:1fr}.stats-grid{gap:7px}.stat-card{padding:11px} .overview-grid{grid-template-columns:1fr}}
+
+/* KODA Login */
+.koda-login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 15%, #10354a 0, transparent 35%),
+    radial-gradient(circle at 90% 85%, #10234b 0, transparent 35%),
+    #030719;
+}
+.login-card {
+  width: min(100%, 460px);
+  padding: 38px;
+  background: #11182c;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  box-shadow: 0 25px 80px #0006;
+}
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 48px;
+}
+.login-logo {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#19d5d2,#1688c9);
+  border-radius: 15px;
+}
+.login-brand strong { display:block; font-size:27px; font-weight:800; }
+.login-brand small {
+  display:block;
+  margin-top:4px;
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:700;
+}
+.login-heading h1 { margin:12px 0 9px; font-size:27px; }
+.login-heading p { margin:0 0 28px; font-size:14px; line-height:1.6; }
+.login-form { display:grid; gap:20px; }
+.login-form label { display:grid; gap:9px; font-size:13px; font-weight:600; }
+.login-form input {
+  width:100%;
+  min-height:49px;
+  padding:0 14px;
+  background:#080f22;
+  border:1px solid transparent;
+  border-radius:11px;
+  outline:none;
+}
+.login-form input:focus { border-color:transparent; }
+.login-password { position:relative; }
+.login-password input { padding-right:48px; }
+.login-password button {
+  position:absolute;
+  top:0;
+  right:5px;
+  height:49px;
+  width:40px;
+  display:grid;
+  place-items:center;
+  background:transparent;
+  border:0;
+}
+.login-submit {
+  min-height:49px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  background:linear-gradient(110deg,#20d0d0,#168bd5);
+  border:0;
+  border-radius:11px;
+  font-weight:800;
+}
+.login-submit:disabled { opacity:.65; }
+.login-error {
+  padding:12px;
+  background:#351d2a;
+  border:1px solid transparent;
+  border-radius:10px;
+  font-size:13px;
+}
+.login-footer {
+  margin:28px 0 0;
+  text-align:center;
+  font-size:10px;
+  letter-spacing:2px;
+}
+.auth-loading {
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:#030719;
+  font-size:28px;
+  font-weight:800;
+}
+.login-spinner { animation:spin 1s linear infinite; }
+
+@media(max-width:480px) {
+  .koda-login { padding:16px; }
+  .login-card { padding:27px 21px; }
+  .login-brand { margin-bottom:38px; }
+  .login-heading h1 { font-size:23px; }
+}
+
+/* KODA: mobile orders as readable cards */
+@media (max-width: 760px) {
+  .orders-table {
+    overflow: visible;
+  }
+
+  .orders-table table,
+  .orders-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .orders-table thead {
+    display: none;
+  }
+
+  .orders-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+    margin: 12px 0;
+    padding: 10px;
+    background: #0b1428;
+    border: 1px solid transparent;
+    border-radius: 12px;
+  }
+
+  .orders-table tbody td {
+    min-width: 0;
+    padding: 9px 3px;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+  }
+
+  .orders-table tbody td::before {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 9px;
+    font-weight: 700;
+  }
+
+  .orders-table tbody td:nth-child(1)::before { content: "Order"; }
+  .orders-table tbody td:nth-child(2)::before { content: "Customer"; }
+  .orders-table tbody td:nth-child(3)::before { content: "Date"; }
+  .orders-table tbody td:nth-child(4)::before { content: "Total"; }
+  .orders-table tbody td:nth-child(5)::before { content: "Status"; }
+  .orders-table tbody td:nth-child(6)::before { content: "Actions"; }
+
+  .orders-table tbody td:nth-child(6) {
+    grid-column: 1 / -1;
+  }
+
+  .orders-table tbody td:nth-child(6) .row-actions {
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  .orders-table .empty-cell {
+    display: block;
+    grid-column: 1 / -1;
+  }
+}
+
+/* Compact order cards on mobile */
+@media (max-width: 760px) {
+  .orders-table tbody td:nth-child(5),
+  .orders-table tbody td:nth-child(6) {
+    grid-column: auto;
+    align-self: center;
+  }
+
+  .orders-table tbody td:nth-child(6) .row-actions {
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .orders-table tbody tr {
+    row-gap: 5px;
+    padding: 9px;
+  }
+
+  .orders-table tbody td {
+    padding: 7px 3px;
+  }
+}
+
+/* KODA: mobile carts cards */
+@media (max-width: 760px) {
+  .carts-table {
+    overflow: visible;
+  }
+
+  .carts-table table,
+  .carts-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .carts-table thead {
+    display: none;
+  }
+
+  .carts-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 12px;
+    margin: 12px 0;
+    padding: 10px;
+    background: #0b1428;
+    border: 1px solid transparent;
+    border-radius: 12px;
+  }
+
+  .carts-table tbody td {
+    min-width: 0;
+    padding: 8px 3px;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+  }
+
+  .carts-table tbody td:nth-child(1)::before { content: "Cart"; }
+  .carts-table tbody td:nth-child(2)::before { content: "Customer"; }
+  .carts-table tbody td:nth-child(3)::before { content: "Items"; }
+  .carts-table tbody td:nth-child(4)::before { content: "Total"; }
+  .carts-table tbody td:nth-child(5)::before { content: "Updated"; }
+
+  .carts-table tbody td::before {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 9px;
+    font-weight: 700;
+  }
+
+  .carts-table .empty-cell {
+    display: block;
+    grid-column: 1 / -1;
+  }
+}
+
+.product-image-previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.product-image-previews > div {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+.product-image-previews img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-image-previews button {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 22px;
+  height: 22px;
+  background: #be3455;
+  border: 0;
+  border-radius: 50%;
+}
+
+/* KODA: mobile products as readable cards */
+@media (max-width: 760px) {
+  .products-table {
+    overflow: visible;
+  }
+
+  .products-table table,
+  .products-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .products-table thead {
+    display: none;
+  }
+
+  .products-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 12px;
+    margin: 12px 0;
+    padding: 12px;
+    background: #0b1428;
+    border: 1px solid transparent;
+    border-radius: 12px;
+  }
+
+  .products-table tbody td {
+    min-width: 0;
+    padding: 8px 3px;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+  }
+
+  .products-table tbody td::before {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 9px;
+    font-weight: 700;
+  }
+
+  .products-table tbody td:nth-child(1) {
+    grid-column: 1 / -1;
+  }
+
+  .products-table tbody td:nth-child(1)::before {
+    content: "Product";
+  }
+
+  .products-table tbody td:nth-child(2)::before {
+    content: "Category";
+  }
+
+  .products-table tbody td:nth-child(3)::before {
+    content: "Price";
+  }
+
+  .products-table tbody td:nth-child(4)::before {
+    content: "Stock";
+  }
+
+  .products-table tbody td:nth-child(5)::before {
+    content: "Actions";
+  }
+
+  .products-table .item-main {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .products-table .item-main > div {
+    min-width: 0;
+  }
+
+  .products-table .item-main b {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+    font-size: 12px;
+  }
+
+  .products-table .item-main small {
+    overflow-wrap: anywhere;
+  }
+
+  .products-table tbody td:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+
+  .products-table tbody td:nth-child(5) .row-actions {
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  .products-table .empty-cell {
+    display: block;
+    grid-column: 1 / -1;
+  }
+}
+
+/* KODA: compact product cards on mobile */
+@media (max-width: 760px) {
+  .products-table tbody tr {
+    gap: 2px 12px;
+    margin: 8px 0;
+    padding: 9px 11px;
+  }
+
+  .products-table tbody td {
+    padding: 5px 3px;
+    font-size: 11px;
+  }
+
+  .products-table tbody td::before {
+    margin-bottom: 3px;
+    font-size: 9px;
+  }
+
+  .products-table tbody td:nth-child(1) {
+    padding-bottom: 7px;
+  }
+
+  .products-table .item-avatar {
+    width: 29px;
+    height: 29px;
+  }
+
+  .products-table .item-main {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .products-table .item-main b {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .products-table .item-main small {
+    margin-top: 2px;
+    font-size: 9px;
+  }
+
+  .products-table tbody td:nth-child(5) {
+    padding-top: 5px;
+  }
+
+  .products-table tbody td:nth-child(5) .row-actions {
+    gap: 14px;
+  }
+
+  .products-table .icon-danger {
+    padding: 5px;
+  }
+}
+
+/* KODA: centered delete confirmation */
+.delete-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(1, 5, 18, .78);
+  backdrop-filter: blur(5px);
+  animation: deleteFadeIn .18s ease-out;
+}
+
+.delete-confirm-modal {
+  width: min(100%, 390px);
+  padding: 27px 24px 22px;
+  text-align: center;
+  background: #111a2e;
+  border: 1px solid transparent;
+  border-radius: 19px;
+  box-shadow: 0 24px 80px #0009;
+  animation: deleteModalIn .22s ease-out;
+}
+
+.delete-confirm-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 15px;
+  background: #38202f;
+  border: 1px solid transparent;
+  border-radius: 16px;
+}
+
+.delete-confirm-modal h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+.delete-confirm-modal p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.delete-confirm-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.delete-confirm-actions button {
+  min-height: 43px;
+  flex: 1;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.delete-cancel-button {
+  background: #202b40;
+  border: 1px solid transparent;
+}
+
+.delete-approve-button {
+  background: #d94360;
+  border: 1px solid transparent;
+}
+
+.delete-confirm-actions button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+@keyframes deleteFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes deleteModalIn {
+  from { opacity: 0; transform: translateY(10px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* KODA dashboard welcome banner */
+.welcome-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 205px;
+  overflow: hidden;
+  margin-bottom: 22px;
+  padding: 28px 34px;
+  border: 1px solid transparent;
+  border-radius: 21px;
+  box-shadow: 0 15px 40px #02081755;
+}
+
+.welcome-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.welcome-copy h2 {
+  margin: 13px 0 8px;
+  font-size: clamp(22px, 3vw, 31px);
+  letter-spacing: -.7px;
+}
+
+.welcome-copy p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.welcome-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 23px;
+}
+
+.welcome-metrics span {
+  font-size: 11px;
+}
+
+.welcome-metrics b {
+  margin-right: 5px;
+  font-size: 17px;
+}
+
+.welcome-art {
+  width: 125px;
+  height: 125px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  background: #ffffff12;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  transform: rotate(-8deg);
+  box-shadow: 0 15px 35px #06192c44;
+}
+
+@media (max-width: 600px) {
+  .welcome-banner {
+    min-height: 175px;
+    padding: 22px 19px;
+    border-radius: 16px;
+  }
+
+  .welcome-art {
+    width: 65px;
+    height: 65px;
+    border-radius: 17px;
+  }
+
+  .welcome-art svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .welcome-copy h2 {
+    font-size: 21px;
+  }
+
+  .welcome-metrics {
+    gap: 14px;
+    margin-top: 17px;
+  }
+}
+
+/* KODA statistics cards redesign */
+.stats-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  min-height: 158px;
+  padding: 19px 20px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: transparent;
+  box-shadow: 0 12px 28px #02081766;
+}
+
+.stat-card:before {
+  height: 3px;
+  background: linear-gradient(90deg, var(--card-accent), transparent);
+}
+
+.stat-card:nth-child(1) { --card-accent: #38d9b2; --card-glow: #38d9b218; }
+.stat-card:nth-child(2) { --card-accent: #54b9f5; --card-glow: #54b9f518; }
+.stat-card:nth-child(3) { --card-accent: #ffad63; --card-glow: #ffad6318; }
+.stat-card:nth-child(4) { --card-accent: #a995ff; --card-glow: #a995ff18; }
+.stat-card:nth-child(5) { --card-accent: #35d0df; --card-glow: #35d0df18; }
+.stat-card:nth-child(6) { --card-accent: #f27da9; --card-glow: #f27da918; }
+
+.stat-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+}
+
+.stat-card p {
+  margin: 0 0 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stat-card strong {
+  font-size: clamp(25px, 2.5vw, 32px);
+  font-weight: 800;
+  letter-spacing: -.8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card small {
+  margin-top: 8px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .stats-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    min-height: 143px;
+    padding: 14px;
+  }
+
+  .stat-card strong {
+    font-size: 23px;
+  }
+}
+
+/* KODA order status overview */
+.order-status-section {
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+}
+
+.order-status-section .panel-heading {
+  margin-bottom: 18px;
+}
+
+.status-total {
+  padding: 7px 11px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.order-status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+}
+
+.order-status-card {
+  --status-color: #35c9d4;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+}
+
+.order-status-card[class*="status-pending"] { --status-color: #f3bd57; }
+.order-status-card[class*="status-processing"] { --status-color: #59c7f3; }
+.order-status-card[class*="status-shipped"] { --status-color: #a99aff; }
+.order-status-card[class*="status-delivered"] { --status-color: #45d7a9; }
+.order-status-card[class*="status-completed"] { --status-color: #45d7a9; }
+.order-status-card[class*="status-cancelled"] { --status-color: #f17d9b; }
+.order-status-card[class*="status-refunded"] { --status-color: #e49bcb; }
+
+.order-status-name {
+  display: block;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.order-status-card strong {
+  display: block;
+  margin: 11px 0;
+  font-size: 27px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-progress {
+  height: 5px;
+  overflow: hidden;
+  background: #26344a;
+  border-radius: 10px;
+}
+
+.status-progress span {
+  display: block;
+  height: 100%;
+  background: var(--status-color);
+  border-radius: inherit;
+  transition: width .3s ease;
+}
+
+.order-status-card small {
+  display: block;
+  margin-top: 9px;
+  font-size: 10px;
+}
+
+.status-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .order-status-section {
+    padding: 15px 12px;
+  }
+
+  .order-status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .order-status-card {
+    padding: 12px;
+  }
+
+  .order-status-card strong {
+    font-size: 23px;
+  }
+}
+
+/* KODA product highlights */
+.product-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.highlight-product-card {
+  min-width: 0;
+  overflow: hidden;
+  
+  border-radius: 15px;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.highlight-product-card:hover {
+  transform: translateY(-4px);
+  border-color: transparent;
+}
+
+.highlight-product-image {
+  position: relative;
+  height: 145px;
+  overflow: hidden;
+  background: #15243a;
+}
+
+.highlight-product-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+
+.highlight-product-card:hover .highlight-product-image img {
+  transform: scale(1.06);
+}
+
+.highlight-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.featured-tag {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  padding: 5px 8px;
+  background: #69e3d0;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.highlight-product-info {
+  padding: 12px;
+}
+
+.highlight-category {
+  display: block;
+  overflow: hidden;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.highlight-product-info h3 {
+  min-height: 34px;
+  margin: 7px 0 10px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.highlight-product-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.highlight-product-price strong {
+  font-size: 15px;
+}
+
+.highlight-product-price del {
+  font-size: 10px;
+}
+
+.highlight-product-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid transparent;
+  font-size: 9px;
+}
+
+.highlight-product-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 11px;
+}
+
+.products-message {
+  padding: 22px;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .product-highlights-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .product-highlights-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .highlight-product-image {
+    height: 125px;
+  }
+
+  .highlight-product-info {
+    padding: 10px;
+  }
+}
+
+/* KODA recent orders list */
+.recent-orders-list {
+  display: grid;
+  gap: 9px;
+}
+
+.recent-order-card {
+  display: grid;
+  grid-template-columns: minmax(130px, 1.4fr) minmax(90px, .8fr) auto auto;
+  align-items: center;
+  gap: 13px;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+
+.recent-order-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.order-mini-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.recent-order-id b,
+.recent-order-details b {
+  display: block;
+  overflow: hidden;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-order-id small,
+.recent-order-details small {
+  display: block;
+  overflow: hidden;
+  margin-top: 5px;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-order-details {
+  min-width: 0;
+}
+
+.recent-order-details b {
+  font-size: 12px;
+}
+
+.orders-message {
+  padding: 22px 10px;
+  text-align: center;
+  font-size: 12px;
+}
+/* Status colors */
+.status-badge.pending {
+  background-color: #fef3c7;
+  color: #d97706;
+}
+
+.status-badge.confirmed {
+  background-color: #d3e3f8;
+  color: #4b7ff0;
+}
+.status-badge.processing {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.status-badge.shipped {
+  background-color: #ede9fe;
+  color: #7c3aed;
+}
+
+.status-badge.delivered,
+.status-badge.completed {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.status-badge.cancelled {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.status-badge.refunded {
+  background-color: #fce7f3;
+  color: #db2777;
+}
+@media (max-width: 900px) {
+  .recent-order-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .recent-order-details {
+    grid-column: 1;
+    padding-left: 45px;
+  }
+
+
+  .recent-order-card > .status-badge {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .recent-order-card > .row-actions {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 420px) {
+  .recent-order-card {
+    padding: 10px;
+  }
+
+  .recent-order-id b,
+  .recent-order-details b {
+    font-size: 10px;
+  }
+}
+
+/* KODA product image fallback */
+.highlight-product-image.image-load-failed::after {
+  content: 'Image unavailable';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  background: #15243a;
+}
+
+/* KODA branded dashboard topbar */
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+  min-width: 0;
+}
+.topbar-brand img {
+  display: block;
+  width: 150px;
+  height: 48px;
+  object-fit: contain;
+  object-position: left center;
+  border-radius: 4px;
+}
+.topbar-logout-button {
+  min-width: 42px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  background: #ef4444;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.topbar-logout-button:hover {
+  background: #dc2626;
+}
+@media (max-width: 760px) {
+  .admin-topbar {
+    gap: 9px;
+    padding: 0 10px;
+  }
+  .topbar-brand img {
+    width: 112px;
+    height: 44px;
+  }
+  .topbar-right {
+    gap: 6px;
+  }
+  .topbar-logout-button {
+    width: 40px;
+    min-width: 40px;
+    padding: 0;
+  }
+  .topbar-logout-button span {
+    display: none;
+  }
+}
