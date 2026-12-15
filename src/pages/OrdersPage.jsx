@@ -482,36 +482,6 @@ function OrdersPage() {
           </button>
         </div>
 
-        {/* Statistics */}
-        <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard
-            title="Total Orders"
-            value={totalOrders.toLocaleString()}
-            icon={ShoppingBag}
-            description="All orders in the system"
-          />
-
-          <StatCard
-            title="Pending"
-            value={stats.pending}
-            icon={Clock3}
-            description="Pending on this page"
-          />
-
-          <StatCard
-            title="Processing"
-            value={stats.processing}
-            icon={Truck}
-            description="Processing on this page"
-          />
-
-          <StatCard
-            title="Delivered"
-            value={stats.delivered}
-            icon={CheckCircle2}
-            description="Delivered on this page"
-          />
-        </div>
 
         {/* Filters */}
         <div className="mb-6 rounded-2xl border border-line bg-surface p-5 shadow-sm">

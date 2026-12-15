@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   Activity, Bell, Box, ChartNoAxesCombined, ChevronDown, CircleDollarSign,
@@ -9,6 +10,7 @@ import { fetchProducts, addProduct, updateProduct, deleteProduct } from '../APIS
 import { fetchOrdersAdmin, updateOrder, deleteOrder } from '../APIs/order.api.js'
 import { getActiveCarts } from "../APIS/cart.api.js";
 import { useNavigate } from 'react-router-dom'
+
 const sections = [
   { id: 'overview', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'users', label: 'Users', icon: Users },
@@ -205,7 +207,7 @@ function RecentOrders({ orders, loading, onEdit, onDelete }) {
               <b className="text-ink">{money(order?.total || order?.totalPrice || order?.amount)}</b>
               <small className="text-muted">{dateOf(order?.createdAt || order?.created_at)}</small>
             </div>
-            <span className={`status-badge ${status} ${status?status:""}`}>{order?.status || 'Pending'}</span>
+            <span className={`status-badge ${status} ${status ? status : ""}`}>{order?.status || 'Pending'}</span>
             <div className="row-actions">
               <button onClick={() => onEdit(order)} className="text-action">Update</button>
               <button onClick={() => onDelete(order)} className="icon-danger" aria-label="Delete order">
@@ -399,9 +401,6 @@ function RecordModal({ type, initial, onClose, onSave, saving }) {
   )
 }
 
-
-
-
 export default function DashboardPage({ currentUser, onLogout }) {
   const [section, setSection] = useState('overview')
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem('koda-admin-theme') === 'dark')
@@ -410,11 +409,13 @@ export default function DashboardPage({ currentUser, onLogout }) {
     document.documentElement.classList.toggle('dark-theme', darkMode)
     localStorage.setItem('koda-admin-theme', darkMode ? 'dark' : 'light')
   }, [darkMode])
-const Navigate = useNavigate();
+
+  const Navigate = useNavigate();
 
   const [users, setUsers] = useState([])
   const [products, setProducts] = useState([])
   const [orders, setOrders] = useState([])
+  const [totalOrders, setTotalOrders] = useState(0)
   const [carts, setCarts] = useState([])
   const [loading, setLoading] = useState(false)
   const [refreshing, setRefreshing] = useState(false)
@@ -451,23 +452,29 @@ const Navigate = useNavigate();
       fetchOrdersAdmin({ page: 1, limit: 100 }),
       getActiveCarts(),
     ])
+
     if (u.status === 'fulfilled') setUsers(unwrap(u.value.data, ['users', 'result']))
     if (p.status === 'fulfilled') setProducts(unwrap(p.value.data, ['products', 'result']))
-    if (o.status === 'fulfilled') {
-      const payload = o.value?.data?.data ?? o.value?.data ?? {};
-      setOrders(payload.orders || []);
-    }
-    if (c.status === 'fulfilled') {
-  const payload = c.value?.data ?? c.value;
 
-  setCarts(
-    payload && payload.success
-      ? [payload]
-      : Array.isArray(payload)
-        ? payload
-        : []
-  );
-}
+    if (o.status === 'fulfilled') {
+      const payload = o.value?.data?.data ?? o.value?.data ?? {}
+
+      setOrders(payload.orders || [])
+      setTotalOrders(payload.total ?? payload.orders?.length ?? 0)
+    }
+
+    if (c.status === 'fulfilled') {
+      const payload = c.value?.data ?? c.value;
+
+      setCarts(
+        payload && payload.success
+          ? [payload]
+          : Array.isArray(payload)
+            ? payload
+            : []
+      );
+    }
+
     const sources = [
       ['Users', u],
       ['Products', p],
@@ -637,7 +644,7 @@ const Navigate = useNavigate();
                 <h2>Welcome back, {currentUser?.name || currentUser?.fullName || currentUser?.email || 'Administrator'}!</h2>
                 <p>Here’s what’s happening with your store today.</p>
                 <div className="welcome-metrics">
-                  <span><b>{loading ? '—' : orders.length}</b> Total orders</span>
+                  <span><b>{loading ? '—' : totalOrders.toLocaleString()}</b> Total orders</span>
                   <span><b>{loading ? '—' : products.length}</b> Products</span>
                 </div>
               </div>
@@ -651,7 +658,7 @@ const Navigate = useNavigate();
                 <StatCard title="Total users" value={loading ? '—' : users.length.toLocaleString()} note="Accounts returned by API" icon={Users} color="violet" />
                 <StatCard title="This Month" value={loading ? '...' : money(monthlyRevenue)} note="Revenue from this month orders" icon={CircleDollarSign} color="green" />
                 <StatCard title="Total products" value={loading ? '—' : products.length.toLocaleString()} note="Products returned by API" icon={Box} color="blue" />
-                <StatCard title="Total orders" value={loading ? '—' : orders.length.toLocaleString()} note="Orders returned by API" icon={ClipboardList} color="orange" />
+                <StatCard title="Total orders" value={loading ? '—' : totalOrders.toLocaleString()} note="Total orders in database" icon={ClipboardList} color="orange" />
                 <StatCard title="Order revenue" value={loading ? '—' : money(revenue)} note="Sum of available order totals" icon={CircleDollarSign} color="green" />
                 <StatCard title="Shopping carts" value={loading ? '—' : carts.length.toLocaleString()} note="Carts returned by API" icon={ShoppingCart} color="blue" />
                 <StatCard title="Pending orders" value={loading ? '—' : orders.filter(x => String(x?.status || 'pending').toLowerCase() === 'pending').length} note="Based on returned order status" icon={ChartNoAxesCombined} color="orange" />
@@ -663,7 +670,7 @@ const Navigate = useNavigate();
                     <h2 className="text-ink">Order Status Overview</h2>
                     <p className="text-muted">Live breakdown of orders by their current status</p>
                   </div>
-                  <span className="status-total bg-">{loading ? '—' : orders.length} Orders</span>
+                  <span className="status-total">{loading ? '—' : totalOrders.toLocaleString()} Orders</span>
                 </div>
 
                 <div className="order-status-grid">
@@ -677,7 +684,7 @@ const Navigate = useNavigate();
                       <div className="status-progress">
                         <span style={{ width: `${orders.length ? (count / orders.length) * 100 : 0}%` }} />
                       </div>
-                      <small className="text-muted">{orders.length ? Math.round((count / orders.length) * 100) : 0}% of orders</small>
+                      <small className="text-muted">{orders.length ? Math.round((count / orders.length) * 100) : 0}% of loaded orders</small>
                     </article>
                   ))}
 
@@ -715,7 +722,7 @@ const Navigate = useNavigate();
 
                   <div className="snapshot-row text-ink"><span>Users</span><b>{users.length}</b></div>
                   <div className="snapshot-row text-ink"><span>Products</span><b>{products.length}</b></div>
-                  <div className="snapshot-row text-ink"><span>Orders</span><b>{orders.length}</b></div>
+                  <div className="snapshot-row text-ink"><span>Orders</span><b>{totalOrders}</b></div>
                   <div className="snapshot-row text-ink"><span>Carts</span><b>{carts.length}</b></div>
                   <div className="snapshot-foot text-muted">
                     <span className="health-dot" /> Figures reflect data returned by configured API endpoints.
@@ -836,7 +843,7 @@ const Navigate = useNavigate();
               <div className="records-toolbar">
                 <div>
                   <h2 className="text-ink">{title}</h2>
-                  <p className="text-muted">{rows.length} records available</p>
+                  <p className="text-muted">{section === 'orders' ? totalOrders : rows.length} records available</p>
                 </div>
                 <div className="records-actions">
                   <label className="search-field bg-page border border-line">
@@ -861,7 +868,7 @@ const Navigate = useNavigate();
               />
 
               <div className="table-bottom text-muted">
-                Showing {filteredRows.length} of {rows.length} records
+                Showing {filteredRows.length} of {section === 'orders' ? totalOrders : rows.length} records
               </div>
             </section>
           )}

@@ -107,7 +107,7 @@ function login() {
         </div>
       )}
       <div style={styles.mainWrapper}>
-        <div style={styles.leftBanner}>
+        <div  style={styles.leftBanner} className='hidden md:flex'>
           <div style={styles.bannerContent}>
             <div style={styles.badgeContainer}>
               <span style={styles.badgeIcon}>✨</span>
@@ -232,12 +232,15 @@ const styles = {
     flex: 1,
     background: 'linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%)',
     padding: '48px',
-    display: 'flex',
+    // display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',
     color: '#ffffff',
     position: 'relative'
   },
+  
+
+
   bannerContent: {
     maxWidth: '400px'
   },
