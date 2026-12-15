@@ -12,7 +12,7 @@ import OrdersPage from './pages/OrdersPage'
 import CartsPage from './pages/CartPage';
 
 function App() {
-
+  
   return (
     <>
       <BrowserRouter>
@@ -20,11 +20,11 @@ function App() {
         <Routes>
           <Route path='/login' element={<Login/>}/>
           <Route path='/' element={<DashboardLayout />}>
+            <Route index element={<Navigate to="/dashboard" replace />} />
+
             <Route path='dashboard' element={<DashboardPage/>}/>
             <Route path='users' element={<UsersPage/>}/>
-            <Route path='products' element={<ProductsPage/>}>
-              <Route path='products' element={<ProductsPage/>}/>
-            </Route>
+            <Route path='products' element={<ProductsPage/>}/>
             <Route path='products/add' element={<AddProduct/>}/>
             <Route path='orders' element={<OrdersPage/>}/>
             <Route path='carts' element={<CartsPage/>}/>
