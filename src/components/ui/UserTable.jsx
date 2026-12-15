@@ -18,7 +18,7 @@ export default function UsersTable({
   onToggleVerification
 }) {
   return (
-    <div className="mt-5 hidden overflow-hidden rounded-xl border border-slate-600 md:block">
+    <div className="mt-5 hidden overflow-x-auto rounded-xl border border-slate-600 md:block">
       <table className="w-full border-collapse text-left text-sm">
         <thead className="bg-slate-800 text-slate-200">
           <tr>

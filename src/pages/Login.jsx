@@ -43,14 +43,13 @@ function login() {
 
    
       loginUserAPI({email,password})
-      .then((response)=>{console.log(response.data);
+      .then((response)=>{
         const {token,user} = response.data
         if(!token){
           console.log("not token exisst")
         }
         localStorage.setItem("token",response.data.token)
         dispatch(SetUser(user));
-        console.log("succ")
         setIsLoggedIn(true);
         setUserEmail(email);
         showToast('Successfully logged in!', 'success');

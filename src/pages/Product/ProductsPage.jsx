@@ -4,7 +4,12 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { normalizeProduct } from "../../utils/product";
 import QuickEditModal from "../../components/layouts/quickedit/QuickEditModal";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination } from "swiper/modules";
 
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 import {
   fetchProducts,
   addProduct,
@@ -12,6 +17,7 @@ import {
 } from "../../APIS/product.api";
 
 import "./ProductsPage.css";
+
 
 const formatPrice = (n) =>
   "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2, useGrouping: false });
@@ -63,31 +69,43 @@ const getProductImage = (product) => {
 
 function ProductCard({ product, onView, onEdit, onQuickEdit, onDelete }) {
   const { name, category, subcategory, brand, price, discountPrice, stock, featured, tags } = product;
-  const image = getProductImage(product);
   const outOfStock = stock <= 0;
   const meta = [category, subcategory, brand].filter(Boolean).join(" · ");
   const blurb = product.shortDescription || product.description;
   const off = Number(discountPrice) > 0 ? Number(discountPrice) : 0;
-
+  
   return (
     <article className="card bg-surface border border-sidebar-line">
       <div className="card-media">
-        <img
-          className="product-image"
-          src={image}
-          alt={name}
-          loading="lazy"
-          onError={(event) => {
-            event.currentTarget.onerror = null;
-            event.currentTarget.src = PRODUCT_IMAGES[0];
-          }}
-        />
-
+   <Swiper
+  key={product.id}
+  modules={[Navigation, Pagination]}
+  navigation={product.images?.length > 1}
+  pagination={
+    product.images?.length > 1
+      ? { clickable: true }
+      : false
+  }
+  spaceBetween={0}
+  slidesPerView={1}
+  loop={product.images?.length > 1}
+  className="product-swiper"
+>
+  {product.images?.map((image, index) => (
+    <SwiperSlide key={`${product.id}-${index}`}>
+      <img
+        className="product-image"
+        src={typeof image === "string" ? image : image.url}        alt={`${name} - image ${index + 1}`}
+      />
+    </SwiperSlide>
+  ))}
+</Swiper>
         {featured && (
           <span className="badge-featured">
             <Icon d={STAR} size={13} /> Featured
           </span>
         )}
+
         <span className={`badge-stock ${outOfStock ? "out" : "in"}`}>
           {outOfStock ? "Out of Stock" : `${stock} in stock`}
         </span>
@@ -347,22 +365,20 @@ export default function ProductsPage() {
         setError(null);
 
         const { data: json } = await fetchProducts();
-        const list = Array.isArray(json) ? json : json.data ?? json.products ?? [];
-        const uploadedImages = [
-          "/products/product-1.webp",
-          "/products/product-2.webp",
-          "/products/product-3.webp",
-        ];
-        if (!cancelled) {
-          setProducts(
-            list.map((product, index) => {
-              const normalized = normalizeProduct(product);
-              return uploadedImages[index]
-                ? { ...normalized, image: uploadedImages[index] }
-                : normalized;
-            })
-          );
-        }
+const list = Array.isArray(json)
+  ? json
+  : json.products ?? json.data?.products ?? json.data ?? [];            
+ console.log(
+  "RAW PRODUCTS IMAGES:",
+  list.map((p) => ({
+    id: p._id,
+    name: p.name,
+    images: p.images,
+  }))
+);
+    if (!cancelled) {
+      setProducts(list.map((product) => normalizeProduct(product)));
+    }
       } catch (err) {
         if (!cancelled)
           setError(err.response?.data?.message ?? err.message ?? "Something went wrong");
@@ -424,6 +440,8 @@ export default function ProductsPage() {
     [products, search]
   );
 
+  const Navigate = useNavigate();
+
   return (
     <div className="shop bg-page color-ink">
       <div className="toolbar">
@@ -437,7 +455,7 @@ export default function ProductsPage() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <button type="button" className="btn-add" onClick={() => setModal({ type: "add" })}>
+        <button type="button" className="btn-add" onClick={() => Navigate("/product/add")}>
           <Icon d={PLUS} size={18} /> Add Product
         </button>
       </div>
@@ -456,7 +474,7 @@ export default function ProductsPage() {
                 key={p.id}
                 product={p}
                 onView={(product) => setModal({ type: "view", product })}
-                onEdit={(product) => navigate(`/products/${product.id}/edit`, { state: { product } })}
+                onEdit={(product) => navigate(``, { state: { product } })}
                 onQuickEdit={(product) => setModal({ type: "quick", product })}
                 onDelete={(product) => setModal({ type: "delete", product })}
               />

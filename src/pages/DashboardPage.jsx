@@ -6,8 +6,8 @@ import {
 } from 'lucide-react'
 import { fetchUser, addUser, updateUser, deleteUser } from '../APIS/users.api.js'
 import { fetchProducts, addProduct, updateProduct, deleteProduct } from '../APIS/product.api.js'
-import { fetchOrders, updateOrder, deleteOrder } from '../APIs/order.api.js'
-import { fetchCart } from '../APIS/cart.api.js'
+import { fetchOrdersAdmin, updateOrder, deleteOrder } from '../APIs/order.api.js'
+import { getActiveCarts } from "../APIS/cart.api.js";
 import { useNavigate } from 'react-router-dom'
 const sections = [
   { id: 'overview', label: 'Dashboard', icon: LayoutDashboard },
@@ -448,15 +448,26 @@ const Navigate = useNavigate();
     const [u, p, o, c] = await Promise.allSettled([
       fetchUser(),
       fetchProducts(),
-      fetchOrders(),
-      fetchCart(),
+      fetchOrdersAdmin({ page: 1, limit: 100 }),
+      getActiveCarts(),
     ])
-
     if (u.status === 'fulfilled') setUsers(unwrap(u.value.data, ['users', 'result']))
     if (p.status === 'fulfilled') setProducts(unwrap(p.value.data, ['products', 'result']))
-    if (o.status === 'fulfilled') setOrders(unwrap(o.value.data, ['orders', 'result']))
-    if (c.status === 'fulfilled') setCarts(unwrap(c.value.data, ['carts', 'cart', 'result']))
+    if (o.status === 'fulfilled') {
+      const payload = o.value?.data?.data ?? o.value?.data ?? {};
+      setOrders(payload.orders || []);
+    }
+    if (c.status === 'fulfilled') {
+  const payload = c.value?.data ?? c.value;
 
+  setCarts(
+    payload && payload.success
+      ? [payload]
+      : Array.isArray(payload)
+        ? payload
+        : []
+  );
+}
     const sources = [
       ['Users', u],
       ['Products', p],

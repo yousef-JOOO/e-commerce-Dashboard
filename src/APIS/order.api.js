@@ -6,6 +6,9 @@ export const fetchOrders = () => api.get("/orders/my");
 // Get single order
 export const getOrder = (id) => api.get(`/orders/my/${id}`);
 
+// get orders Admin
+export const fetchOrdersAdmin = (params) => api.get("/orders/admin", { params });
+
 // Create order
 export const createOrder = (payload) => api.post("/orders", payload);
 

@@ -6,7 +6,7 @@ import {
 } from "@reduxjs/toolkit";
 import { fetchUser,deleteUser as deleteUserAPI } from "../../APIS/users.api";
 
-export const ROLES = ["Analyst", "Auditor", "Risk manager", "Admin", "Viewer"];
+export const ROLES = ["admin", "customer"];
 
 export const fetchUsers = createAsyncThunk(
   "users/fetchUsers",

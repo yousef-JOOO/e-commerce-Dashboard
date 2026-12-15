@@ -16,7 +16,10 @@ import UserCards from "../components/ui/Usercards";
 import UserModal from "../components/ui/Usermodal";
 import UsersTable from "../components/ui/UserTable";
 import UsersToolbar from "../components/ui/Userstoolbar";
-import { updateUser as updateUserApi  } from "../APIS/users.api";
+import {
+  addUser as addUserApi,
+  updateUser as updateUserApi,
+} from "../APIS/users.api";
 
 export default function UsersPage() {
 
@@ -58,11 +61,36 @@ export default function UsersPage() {
     },
   };
 
-  const saveUser = (data) => {
-    if (modal.user) dispatch(updateUser({ id: modal.user.id, changes: data }));
-    else dispatch(addUser(data));
+ const saveUser = async (data) => {
+  try {
+    if (modal.user) {
+  const { password, ...changes } = data;
+
+  dispatch(
+    updateUser({
+      id: modal.user.id,
+      changes: password ? { ...changes, password } : changes,
+    })
+  );
+
+  closeModal();
+  return;
+}
+
+    const response = await addUserApi(data);
+
+
+    await dispatch(fetchUsers()).unwrap();
+
     closeModal();
-  };
+  } catch (error) {
+  
+  alert(
+    JSON.stringify(error.response?.data, null, 2) ||
+    "Failed to save user"
+  );
+}
+};
 
 
 
