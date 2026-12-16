@@ -1,4 +1,4 @@
-import { ChevronIcon, FilterIcon, SearchIcon } from "./Icons/icons";
+import { ChevronIcon, FilterIcon, SearchIcon } from "./icons/icons";
 import { ROLES } from "../../redux-toolkit/Reducers/usersSlice";
 
 export default function UsersToolbar({
