@@ -6,12 +6,10 @@ import {logout} from '../APIS/auth.api';
 
 
 export default function DashboardLayout() {
-  
   const [mobileOpen, setMobileOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-
   const handleLogout = async () => {
     await logout();
     localStorage.clear()
@@ -40,7 +38,6 @@ export default function DashboardLayout() {
           onToggleTheme={() => setDarkMode((previous) => !previous)}
           onLogout={handleLogout}
         />
-
         <main className="min-h-[calc(100vh-90px)] ">
           <Outlet />
         </main>

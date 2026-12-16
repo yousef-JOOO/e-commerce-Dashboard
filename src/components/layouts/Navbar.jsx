@@ -10,13 +10,16 @@ import {
 import Button from "../ui/Button";
 import {getme}from '../../APIS/auth.api'
 import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 export default function Navbar({
   onMenuClick,
   darkMode = false,
   onToggleTheme,
   onLogout,
 }) {
-  const [user, setUser] = useState({});
+
+const dispatch = useDispatch();
+  const userData = useSelector((state) => state.auth.userData);  const [user, setUser] = useState({});
 useEffect(() => {
   getme()
     .then((response) => {
@@ -68,17 +71,17 @@ useEffect(() => {
         </Button>
         <div className="hidden items-center gap-3 rounded-2xl border border-line bg-page/50 px-3 py-2 transition-colors hover:border-accent/60 hover:bg-page lg:flex">
           <div className="relative grid size-10 text-xl place-items-center rounded-xl bg-linear-to-br from-cyan-500 to-blue-600 text-sm font-bold text-white shadow-md shadow-cyan-900/20">
-            {user?.username?.charAt(0)?.toUpperCase() || "U"}
+            {userData?.username?.charAt(0)?.toUpperCase() || "U"}
             <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-surface bg-emerald-500" />
           </div>
           <div className="grid gap-0.5 leading-tight">
-            <strong className="text-sm">{user?.username||"customer"}</strong>
+            <strong className="text-sm">{userData?.username||""}</strong>
             <span className="flex items-center gap-1 text-xs text-muted">
               <ShieldCheck
                 className="size-3.5 text-accent"
                 aria-hidden="true"
               />
-              {user?.username||"Customer"}
+              {userData?.role||""}
             </span>
           </div>
           <ChevronDown className="size-4 text-muted" aria-hidden="true" />
