@@ -7,7 +7,7 @@ import {
 } from 'lucide-react'
 import { fetchUser, addUser, updateUser, deleteUser } from '../APIS/users.api.js'
 import { fetchProducts, addProduct, updateProduct, deleteProduct } from '../APIS/product.api.js'
-import { fetchOrdersAdmin, updateOrder, deleteOrder } from '../APIs/order.api.js'
+import { fetchOrdersAdmin, updateOrder, deleteOrder } from '../APIS/order.api.js'
 import { getActiveCarts } from "../APIS/cart.api.js";
 import { useNavigate } from 'react-router-dom'
 
